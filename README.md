@@ -1,5 +1,9 @@
 # Algoritmos y Estructuras de Datos — UTN FRRe
 
+[![Compilar](https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos/actions/workflows/compilar.yml/badge.svg)](https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos/actions/workflows/compilar.yml)
+[![Pseudocódigo](https://img.shields.io/badge/pseudoc%C3%B3digo-391%20archivos-555)](01-guia-de-trabajos-practicos)
+[![Licencia: CC BY 4.0](https://img.shields.io/badge/Licencia-CC%20BY%204.0-lightgrey.svg)](LICENSE.md)
+
 Todo lo que hice y junté cursando **Algoritmos y Estructuras de Datos** (1er año de Ingeniería en Sistemas de Información, UTN Facultad Regional Resistencia, 2023–2026): la guía de trabajos prácticos resuelta, parciales, finales, desafíos, los laboratorios de Pascal y C, apuntes propios y el material de la cátedra.
 
 Casi todo está escrito en el **pseudocódigo de la cátedra** (Acción / Ambiente / Proceso), tal como lo aprendimos en el ingreso y en primer año. Los laboratorios están en **Pascal** y **C**.
@@ -67,7 +71,11 @@ Los archivos `.pseudo` se muestran con resaltado de **Pascal** (configurado en [
 
 Antes de subirlo revisé todo: corregí errores de lógica, completé ejercicios que habían quedado a medio hacer y agregué comentarios, sin cambiar la forma de escribir que usábamos en la cursada. Después completé la guía contra la versión publicada de la cátedra, para que no quede ningún ejercicio sin resolver. También terminé las resoluciones de finales que habían quedado a medias y revisé a fondo los ejercicios de listas del Discord; en esos archivos cada arreglo está marcado con `// corregido`.
 
-Los laboratorios en C compilan con `gcc`. El de Pascal se compila con Free Pascal (`fpc`).
+Los laboratorios en C compilan con `gcc`. El de Pascal se compila con Free Pascal (`fpc`). GitHub Actions compila todos en cada push.
+
+## Material relacionado
+
+- [Listas enlazadas, paso a paso](https://github.com/wolkowyski/listas-enlazadas-paso-a-paso): simulador interactivo de los algoritmos de listas de la unidad 8, con el pseudocódigo de la cátedra. **[▶ Demo](https://wolkowyski.github.io/listas-enlazadas-paso-a-paso/)**
 
 ## Créditos
 
@@ -75,3 +83,11 @@ Los laboratorios en C compilan con `gcc`. El de Pascal se compila con Free Pasca
 - El material de [`material-de-catedra`](material-de-catedra) es de los docentes de la cátedra (Prof. Diego Bolatti y equipo) y se incluye solo como referencia de estudio. Los libros completos y los videos no se incluyen.
 - En [`extra`](extra) hay resoluciones de otros años que circulaban entre alumnos; las de 2022 están firmadas por su autor.
 - En las fotos de los enunciados se difuminó solo el campo del nombre (y el DNI o legajo cuando estaban escritos); el resto del enunciado se ve completo.
+
+## Licencia
+
+Lo propio se comparte bajo [CC BY 4.0](LICENSE.md). El material de la cátedra y el de otros alumnos queda excluido y pertenece a sus autores: el detalle está en [`LICENSE.md`](LICENSE.md).
+
+---
+
+Parte del portafolio de [Braian Wolkowyski](https://github.com/wolkowyski).

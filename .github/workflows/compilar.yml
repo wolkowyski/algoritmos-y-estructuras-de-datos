@@ -1,0 +1,29 @@
+name: Compilar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: C (gcc)
+        run: |
+          mkdir -p build
+          for f in $(git ls-files '*.c'); do
+            echo "::group::$f"
+            gcc -Wall -std=c99 -o "build/$(basename "$f" .c)" "$f"
+            echo "::endgroup::"
+          done
+      - name: Pascal (Free Pascal)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fp-compiler
+          for f in $(git ls-files '*.pas'); do
+            echo "::group::$f"
+            fpc -FEbuild "$f"
+            echo "::endgroup::"
+          done

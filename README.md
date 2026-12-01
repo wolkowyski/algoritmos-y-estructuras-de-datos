@@ -86,7 +86,7 @@ Los laboratorios en C compilan con `gcc`. El de Pascal se compila con Free Pasca
 
 ## Licencia
 
-Lo propio se comparte bajo [CC BY 4.0](LICENSE.md). El material de la cátedra y el de otros alumnos queda excluido y pertenece a sus autores: el detalle está en [`LICENSE.md`](LICENSE.md).
+Lo propio se comparte bajo [CC BY 4.0](LICENSE.md). El material de la cátedra y el de otros alumnos queda excluido y pertenece a sus autores: el detalle está en [`NOTICE.md`](NOTICE.md).
 
 ---
 

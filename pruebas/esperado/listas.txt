@@ -1,0 +1,11 @@
+Datos en orden de carga: 42 7 19 73 1 35
+
+Carga apilada:         35 1 73 19 7 42
+Carga encolada:        42 7 19 73 1 35
+Carga ordenada:        1 7 19 35 42 73
+
+Buscar 19: está
+Buscar 20: no está
+Eliminar 99: no estaba
+
+Sin 1, 35 y 73:        7 19 42

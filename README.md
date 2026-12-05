@@ -6,7 +6,9 @@
 
 Todo lo que hice y junté cursando **Algoritmos y Estructuras de Datos** (1er año de Ingeniería en Sistemas de Información, UTN Facultad Regional Resistencia, 2023–2026): la guía de trabajos prácticos resuelta, parciales, finales, desafíos, los laboratorios de Pascal y C, apuntes propios y el material de la cátedra.
 
-Casi todo está escrito en el **pseudocódigo de la cátedra** (Acción / Ambiente / Proceso), tal como lo aprendimos en el ingreso y en primer año. Los laboratorios están en **Pascal** y **C**.
+Casi todo está escrito en el **pseudocódigo de la cátedra** (Acción / Ambiente / Proceso), tal como lo aprendimos en el ingreso y en primer año. Los laboratorios están en **Pascal** y **C**, y los esquemas principales también están pasados a C para poder compilarlos y probarlos.
+
+![La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada](capturas/del-pseudocodigo-a-c.png)
 
 ## Contenido
 
@@ -21,6 +23,18 @@ Casi todo está escrito en el **pseudocódigo de la cátedra** (Acción / Ambien
 | [`07-algoritmos-en-c`](07-algoritmos-en-c) | Los esquemas principales (ordenamiento, búsquedas, corte de control y listas) pasados a C, listos para compilar con `gcc` |
 | [`material-de-catedra`](material-de-catedra) | Presentaciones, apuntes y guías de los profesores, ordenados por unidad |
 | [`extra`](extra) | Ejercicios resueltos de otros años, como material complementario |
+
+```mermaid
+flowchart LR
+    T["Teoría y apuntes<br/>06-apuntes · material-de-catedra"] --> G["Guía de TP<br/>275 ejercicios en pseudocódigo"]
+    G --> P["Parciales y finales<br/>02-parciales · 03-finales"]
+    G --> C["Esquemas en C<br/>07-algoritmos-en-c"]
+    G --> L["Laboratorios<br/>Pascal y C"]
+    C --> V{{"pruebas/probar.sh<br/>gcc + Free Pascal"}}
+    L --> V
+```
+
+El pseudocódigo no se puede ejecutar: se revisó a mano. Lo que sí se compila (los esquemas en C y los laboratorios) se prueba con resultados calculados a mano, en cada push.
 
 ## Temas de la materia
 
@@ -71,7 +85,43 @@ Los archivos `.pseudo` se muestran con resaltado de **Pascal** (configurado en [
 
 Antes de subirlo revisé todo: corregí errores de lógica, completé ejercicios que habían quedado a medio hacer y agregué comentarios, sin cambiar la forma de escribir que usábamos en la cursada. Después completé la guía contra la versión publicada de la cátedra, para que no quede ningún ejercicio sin resolver. También terminé las resoluciones de finales que habían quedado a medias y revisé a fondo los ejercicios de listas del Discord; en esos archivos cada arreglo está marcado con `// corregido`.
 
-Los laboratorios en C compilan con `gcc`. El de Pascal se compila con Free Pascal (`fpc`). GitHub Actions compila todos en cada push.
+Al ponerles pruebas a los laboratorios aparecieron dos errores que la entrega tenía, y los corregí (también marcados con `// corregido`):
+
+- **Pascal, Tema 1:** el programa leía la fecha corrida un carácter (armaba el día con la marca `N` del registro), así que los totales por mes de 2022 daban siempre 0, y con chequeo de rangos se cortaba con `Runtime error 201`. Además se sacaron unas líneas de depuración y ahora lee igual archivos con fin de línea de Windows. En el pseudocódigo del mismo tema el peso usaba solo el último dígito y septiembre no sumaba.
+- **C, Tema 3:** si se escribía una letra en el menú o se terminaba la entrada, el menú se repetía para siempre; un nombre de más de 29 letras desbordaba el arreglo; y se podía votar o ver el ranking sin haber cargado candidatos.
+
+## Programas y pruebas
+
+[`pruebas/probar.sh`](pruebas/probar.sh) compila los programas propios y compara lo que imprimen con [resultados calculados a mano](pruebas/esperado). Hace falta `gcc` y Free Pascal (en Ubuntu: `sudo apt install gcc fp-compiler`):
+
+```console
+$ pruebas/probar.sh
+Compilando C
+Compilando Pascal
+07-algoritmos-en-c
+  ok    ordenamiento: los tres métodos ordenan igual, con repetidos
+  ok    busqueda 35
+  ...
+05-laboratorios: C, votación
+  ok    votación: el más votado
+  ok    votación: una letra no rompe el menú
+  ...
+05-laboratorios: Pascal
+  ok    tema-1: pesos en kg y totales de 2022 por mes
+  ok    tema-1 con fin de línea CRLF
+  ...
+
+Todas las pruebas pasaron.
+```
+
+Son 23 pruebas. El C se compila con `-Wall -Wextra -Werror` y con AddressSanitizer y UBSan, así que un acceso fuera de un arreglo o una fuga de memoria (por ejemplo en [`listas.c`](07-algoritmos-en-c/listas.c)) hacen fallar la prueba; el Pascal, con chequeo de rangos (`-Cr`). GitHub Actions las corre en cada push y en cada PR.
+
+## Límites
+
+- El pseudocódigo de la cátedra no tiene intérprete: los 391 archivos `.pseudo` están revisados a mano, no ejecutados. Solo los programas en C y Pascal tienen pruebas automáticas.
+- No se conserva el enunciado ni el archivo de datos del laboratorio de Pascal. [`SecuenciaStar.txt`](05-laboratorios/pascal/SecuenciaStar.txt) es un ejemplo armado a partir del formato que lee el programa, para poder probarlo.
+- Los 46 `.pas` de [`extra/`](extra) son de otros años y no se prueban: 9 de ellos ni siquiera compilan con Free Pascal.
+- El material de la cátedra y el de otros alumnos se incluye como referencia y no forma parte de la licencia (ver [`NOTICE.md`](NOTICE.md)).
 
 ## Material relacionado
 

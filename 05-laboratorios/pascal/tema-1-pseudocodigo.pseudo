@@ -43,7 +43,10 @@ Acción Tema1 es
         Banderita: Booleano
         mil, centena, decena, unidad: entero
         dia, mes, año: entero
-        enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre: entero
+        i: entero // corregido: faltaban declarar i, nombre y los acumuladores de peso
+        nombre: AN(20)
+        Libras, LibrasTotales, Kilogramos: real
+        enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre: real // corregido: acumulan kilogramos, que no son enteros
 
         Conversión = 0,453592
 
@@ -83,6 +86,7 @@ Acción Tema1 es
 
             Avanzar(SecuenciaStar, s)
             Escribir("El Nombre de la Sustancia es: ")
+            nombre:= "" // corregido: el nombre se acumulaba sobre el del registro anterior
             Mientras (s) <> "#" hacer
                 Escribir(s) // Emito por pantalla el nombre de la sustancia
                 nombre:= nombre, s // Grabo el nombre en una variable acumuladora
@@ -101,26 +105,27 @@ Acción Tema1 es
             Para i= 0 hasta 7 Hacer
                 Avanzar(SecuenciaStar, s)
             FinPara
+            LibrasTotales:= 0 // corregido: el peso se acumulaba sobre el del registro anterior
             Mientras (s) <> "#" Hacer
                 LibrasTotales:= LibrasTotales * 10
                 Libras:= Numero(s)
                 LibrasTotales:=LibrasTotales + Libras
-                Avanzar(Secuencia, s)
+                Avanzar(SecuenciaStar, s)
             FinMientras
-            Kilogramos:= Libras * Conversión
+            Kilogramos:= LibrasTotales * Conversión // corregido: usaba Libras, que es solo el último dígito
             Escribir("El peso de la sustancia es de: ", Redond(Kilogramos)," kg.")
 
             Si (año) = 2022 entonces
                 Segun (mes) hacer
                     01: enero:= enero + Kilogramos
-                    02: febero:= febrero + Kilogramos
+                    02: febrero:= febrero + Kilogramos
                     03: marzo:= marzo + Kilogramos
                     04: abril:= abril + Kilogramos
                     05: mayo:= mayo + Kilogramos
                     06: junio:= junio + Kilogramos
                     07: julio:= julio + Kilogramos
                     08: agosto:= agosto + Kilogramos
-                    09: septiembre:= septiembre
+                    09: septiembre:= septiembre + Kilogramos // corregido: no sumaba los kilogramos
                     10: octubre:= octubre + Kilogramos
                     11: noviembre:= noviembre + Kilogramos
                     12: diciembre:= diciembre + Kilogramos
@@ -139,7 +144,7 @@ Acción Tema1 es
         Escribir("El total de cantidades ingresadas del 2022 para el mes de agosto es: ", agosto)
         Escribir("El total de cantidades ingresadas del 2022 para el mes de septiembre es: ", septiembre)
         Escribir("El total de cantidades ingresadas del 2022 para el mes de octubre es: ", octubre)
-        Escribir("El total de cantidades ingresadas del 2022 para el mes de novimebre es: ", noviembre)
+        Escribir("El total de cantidades ingresadas del 2022 para el mes de noviembre es: ", noviembre)
         Escribir("El total de cantidades ingresadas del 2022 para el mes de diciembre es: ", diciembre)
 
         Cerrar(SecuenciaStar)

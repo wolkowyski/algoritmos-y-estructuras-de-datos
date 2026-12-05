@@ -18,6 +18,22 @@ EstructuraArreglo Candidatos[5];
 int CantidadCandidatos[] = {1, 2, 3, 4, 5};
 int MenuOpciones[] = {1, 2, 3};
 int cant_votantes = 0;
+int candidatos_cargados = 0; // corregido: para no votar ni mostrar el ranking sin candidatos
+
+// corregido: scanf("%d") dejaba en la entrada lo que no era un número y el menú se
+// repetía para siempre (también cuando se terminaba la entrada). Devuelve 1 si leyó
+// un número, 0 si no (y descarta el resto de la línea) o EOF si la entrada se terminó.
+int Leer_Entero(int *valor) {
+    int leidos = scanf("%d", valor);
+    if (leidos == 1)
+        return 1;
+    if (leidos == EOF)
+        return EOF;
+    int c = getchar();
+    while (c != '\n' && c != EOF)
+        c = getchar();
+    return 0;
+}
 
 // Declaración de procedimientos
 void Carga_Arreglo() {
@@ -29,12 +45,16 @@ void Carga_Arreglo() {
 
     for (int i = 0; i < 5; i++) {
         printf("Ingrese el candidato número %d: ", i + 1); // Solicita el Ingreso de los candidatos al operador
-        scanf("%s", Candidatos[i].Nombre);
+        if (scanf("%29s", Candidatos[i].Nombre) != 1) { // corregido: %29s, el nombre tiene lugar para 29 letras
+            strcpy(Candidatos[i].Nombre, "(sin nombre)");
+        }
     }
 
     for (int i = 0; i < 5; i++) { // Inicializar contador de votos
         Candidatos[i].Cant_Votos = 0;
     }
+    cant_votantes = 0; // corregido: si se volvían a cargar, el total no coincidía con los votos
+    candidatos_cargados = 1;
 }
 
 void Mensaje_Bienvenida() {
@@ -47,38 +67,50 @@ void Mensaje_Bienvenida() {
     printf("Los candidatos en esta ocasión son:\n");
 
     for (int i = 0; i < 5; i++) {
-        printf("%s\n", Candidatos[i].Nombre); // Muestra por pantalla a los candidatos disponibles
+        printf("%d- %s\n", i + 1, Candidatos[i].Nombre); // Muestra por pantalla a los candidatos disponibles
     }
 }
 
 void Votacion() {
-    int voto, voto_error;
+    int voto, leido;
+
+    if (!candidatos_cargados) { // corregido
+        printf("\nPrimero cargue los candidatos (opción 1)\n");
+        return;
+    }
 
     Mensaje_Bienvenida();
 
     printf("\n¿A quién decide votar? (Elija entre 1-5): ");
-    scanf("%d", &voto);
+    leido = Leer_Entero(&voto);
 
-    if (voto >= 1 && voto <= 5) {
-        Candidatos[voto - 1].Cant_Votos++;
-        printf("\nMuchísimas gracias, su voto fue registrado de manera exitosa\n");
-        cant_votantes++;
-    } else {
-        do {
+    while (leido != EOF && (leido == 0 || voto < 1 || voto > 5)) { // Repite hasta que el candidato sea ingresado de manera correcta
+        if (leido == 0)
+            printf("\nError, eso no es un número\n");
+        else
             printf("\nError, el candidato número %d no existe\n", voto);
-            printf("Vuelva a ingresarlo: ");
-            scanf("%d", &voto_error);
-        } while (voto_error < 1 || voto_error > 5); // Repite hasta que el candidato sea ingresado de manera correcta
-
-        Candidatos[voto_error - 1].Cant_Votos++;
-        printf("\nMuchísimas gracias, su voto fue registrado de manera exitosa\n");
-        cant_votantes++;
+        printf("Vuelva a ingresarlo: ");
+        leido = Leer_Entero(&voto);
     }
+
+    if (leido == EOF) { // corregido: si se termina la entrada no hay voto
+        printf("\nNo se registró el voto\n");
+        return;
+    }
+
+    Candidatos[voto - 1].Cant_Votos++;
+    printf("\nMuchísimas gracias, su voto fue registrado de manera exitosa\n");
+    cant_votantes++;
 }
 
 void Ranking() {
     int i, j;
     EstructuraArreglo temp;
+
+    if (!candidatos_cargados) { // corregido
+        printf("No se cargaron candidatos, no hay ranking\n\n");
+        return;
+    }
 
     for (i = 1; i < 5; i++) { // Ordena el arreglo de mayor a menor en base a la cantidad de votos finales para cada candidato
         for (j = 0; j < 5 - i; j++) {
@@ -117,7 +149,12 @@ int main() {
         printf("\n- MENU DE OPCIONES -\n");
         printf("¿Qué operación desea realizar?\n");
         printf("1- Cargar los candidatos para la votación  |  2- Comenzar con la votación   |   3- Salir\n");
-        scanf("%d", &Menu_op);
+        int leido = Leer_Entero(&Menu_op);
+        if (leido == EOF) { // corregido: si se termina la entrada, sale como con la opción 3
+            Menu_op = 3;
+        } else if (leido == 0) {
+            Menu_op = 0;
+        }
 
         if (Menu_op >= 1 && Menu_op <= 3) {
             switch (Menu_op) {

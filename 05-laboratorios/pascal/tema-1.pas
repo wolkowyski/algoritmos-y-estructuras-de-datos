@@ -78,6 +78,7 @@ begin
     else
       Banderita := False;
 
+    read(SecuenciaStar,s); // corregido: faltaba avanzar después de la marca; el día se armaba con la "N"
     decena:= Numero(s)*10;
         read(SecuenciaStar,s);
         unidad:= Numero(s);
@@ -96,9 +97,8 @@ begin
         read(SecuenciaStar,s);
         unidad:= Numero(s);
         anio:= mil + centena + decena + unidad;
-        read(SecuenciaStar,s);
 
-    Read(SecuenciaStar, s);
+    Read(SecuenciaStar, s); // corregido: sobraba una lectura acá, que compensaba la que faltaba arriba
     Write('El Nombre de la Sustancia es: ');
     nombre := '';
     while s <> '#' do
@@ -150,11 +150,9 @@ begin
       end;
     end;
 
-    Read(SecuenciaStar, s);
+    Readln(SecuenciaStar); // corregido: pasa a la línea siguiente (sirve con fin de línea LF o CRLF)
   end;
-  Writeln(mes);
-  Writeln(dia);
-  Writeln(anio);
+  // corregido: se sacaron los Writeln de mes, día y año que habían quedado de depuración
   Writeln('El total de cantidades ingresadas del 2022 para el mes de enero es: ', enero: 5: 2, ' kilogramos');
   Writeln('El total de cantidades ingresadas del 2022 para el mes de febrero es: ', febrero: 5: 2, ' kilogramos');
   Writeln('El total de cantidades ingresadas del 2022 para el mes de marzo es: ', marzo: 5: 2, ' kilogramos');

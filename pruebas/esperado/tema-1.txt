@@ -1,0 +1,16 @@
+El Nombre de la Sustancia es: Acetona, El peso de la sustancia es de: 100 kg.
+El Nombre de la Sustancia es: Etanol, El peso de la sustancia es de: 680 kg.
+El Nombre de la Sustancia es: Benceno, El peso de la sustancia es de: 34 kg.
+El Nombre de la Sustancia es: Metanol, El peso de la sustancia es de: 136 kg.
+El total de cantidades ingresadas del 2022 para el mes de enero es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de febrero es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de marzo es: 780.18 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de abril es: 34.02 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de mayo es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de junio es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de julio es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de agosto es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de septiembre es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de octubre es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de noviembre es:  0.00 kilogramos
+El total de cantidades ingresadas del 2022 para el mes de diciembre es:  0.00 kilogramos

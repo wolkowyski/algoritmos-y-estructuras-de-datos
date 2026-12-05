@@ -1,0 +1,6 @@
+Arreglo: 1 7 7 12 19 35 42 64 73 88
+Busco el 100
+
+Lineal pura:    no está
+Con centinela:  no está
+Binaria:        no está (4 comparaciones)

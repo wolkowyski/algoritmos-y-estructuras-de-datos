@@ -1,0 +1,13 @@
+    Total del día 1: 200
+    Total del día 2: 195
+  Total de ARG: 395
+
+    Total del día 1: 200
+    Total del día 3: 150
+  Total de BRA: 350
+
+    Total del día 5: 100
+    Total del día 6: 55
+  Total de CHL: 155
+
+Total general: 900

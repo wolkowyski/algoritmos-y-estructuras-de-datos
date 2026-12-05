@@ -1,0 +1,6 @@
+Arreglo: 1 7 7 12 19 35 42 64 73 88
+Busco el 7
+
+Lineal pura:    posición 2  posición 3  
+Con centinela:  posición 2
+Binaria:        posición 2 (2 comparaciones)
